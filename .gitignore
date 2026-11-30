@@ -1,0 +1,20 @@
+# Secrets & local junk — never commit
+.env
+.env.*
+*.pem
+*.key
+*.p12
+
+# Dependencies / build outputs
+node_modules/
+dist/
+.vercel
+.netlify
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+
+# NOTE: .kiro/ is intentionally NOT ignored — it is a Kiroween
+# Devpost requirement and must ship in the repo.

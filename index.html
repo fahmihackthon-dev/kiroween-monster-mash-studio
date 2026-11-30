@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monster Mash Studio — AI Halloween Costume Generator & Horror Stories</title>
+<meta name="description" content="Generate spooky Halloween costumes, craft interactive horror stories, collect monsters and enter the Costume Contest. Built with Kiro for Kiroween 2026.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎃</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top">🎃 Monster Mash <span>Studio</span></a>
+    <nav class="main-nav">
+      <a href="#generator">Costume Generator</a>
+      <a href="#stories">Horror Stories</a>
+      <a href="#gallery">Monster Gallery</a>
+      <a href="#contest">Costume Contest</a>
+      <a href="#favorites">My Favorites <span class="fav-count" id="favCount">0</span></a>
+    </nav>
+    <button id="spookyToggle" class="btn btn-ghost" aria-pressed="false" title="Toggle extra spooky mode">👻 Spooky Mode</button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero wrap">
+    <p class="eyebrow">🕸️ Kiroween 2026 · Frankenstein + Costume Contest · Built with Kiro</p>
+    <h1>Summon your <em>monster</em>.<br>Wear the night.</h1>
+    <p class="lede">Monster Mash Studio brews AI-style Halloween costumes, spins interactive horror stories, and throws the wildest costume contest on the web — all in one haunted workshop. No sign-up. No tricks, only treats.</p>
+    <div class="hero-cta">
+      <button class="btn btn-primary" data-scroll="#generator">🎲 Generate My Costume</button>
+      <button class="btn btn-secondary" data-scroll="#stories">📖 Tell Me a Horror Story</button>
+    </div>
+    <div class="hero-stats">
+      <div><strong id="statCostumes">0</strong><span>costume combos</span></div>
+      <div><strong id="statMonsters">0</strong><span>monsters in gallery</span></div>
+      <div><strong id="statStories">∞</strong><span>story possibilities</span></div>
+    </div>
+  </section>
+
+  <!-- COSTUME GENERATOR -->
+  <section id="generator" class="section wrap">
+    <h2>🎭 Costume Generator</h2>
+    <p class="section-sub">Pick a vibe, set the scare level, and let the cauldron brew a one-of-a-kind costume. Every combination is unique — save the ones you love.</p>
+
+    <div class="controls card">
+      <div class="control-group">
+        <label for="vibeFilter">Vibe</label>
+        <select id="vibeFilter">
+          <option value="any">Any vibe</option>
+          <option value="classic">🧛 Classic</option>
+          <option value="scary">😱 Scary</option>
+          <option value="funny">🤡 Funny</option>
+          <option value="cute">🦇 Cute</option>
+          <option value="cosmic">👽 Cosmic</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="spookLevel">Scare level: <output id="spookOut">5</output>/10</label>
+        <input type="range" id="spookLevel" min="1" max="10" value="5">
+      </div>
+      <div class="control-group">
+        <label for="budgetFilter">Budget</label>
+        <select id="budgetFilter">
+          <option value="any">Any budget</option>
+          <option value="diy">✂️ DIY / under $20</option>
+          <option value="mid">🛍️ Mid-range</option>
+          <option value="epic">💎 Epic / showstopper</option>
+        </select>
+      </div>
+      <div class="control-group btn-row">
+        <button id="generateBtn" class="btn btn-primary">🎲 Brew Costume</button>
+        <button id="surpriseBtn" class="btn btn-secondary">🎃 Surprise Me</button>
+      </div>
+    </div>
+
+    <div id="costumeResult" class="costume-result card" aria-live="polite">
+      <p class="placeholder">Your costume will appear here… if you dare. 👻</p>
+    </div>
+
+    <div class="costume-actions" id="costumeActions" hidden>
+      <button id="saveCostumeBtn" class="btn btn-primary">💜 Save to Favorites</button>
+      <button id="copyCostumeBtn" class="btn btn-secondary">📋 Copy Costume</button>
+      <button id="enterContestBtn" class="btn btn-accent">🏆 Enter in Costume Contest</button>
+      <button id="rerollBtn" class="btn btn-ghost">🔄 Re-roll</button>
+    </div>
+  </section>
+
+  <!-- HORROR STORY GENERATOR -->
+  <section id="stories" class="section wrap">
+    <h2>📖 Interactive Horror Story Generator</h2>
+    <p class="section-sub">Choose your monster, your setting, and your twist — then read a story written just for you. Every telling is different.</p>
+
+    <div class="controls card">
+      <div class="control-group">
+        <label for="storyMonster">Monster</label>
+        <select id="storyMonster"></select>
+      </div>
+      <div class="control-group">
+        <label for="storySetting">Setting</label>
+        <select id="storySetting">
+          <option value="abandoned mansion">Abandoned mansion</option>
+          <option value="foggy graveyard">Foggy graveyard</option>
+          <option value="carnival at midnight">Carnival at midnight</option>
+          <option value="haunted forest">Haunted forest</option>
+          <option value="old laboratory">Old laboratory</option>
+          <option value="empty subway tunnel">Empty subway tunnel</option>
+          <option value="pumpkin patch">Pumpkin patch</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="storyTwist">Twist</label>
+        <select id="storyTwist">
+          <option value="the monster was you all along">The monster was you all along</option>
+          <option value="the house is alive">The house is alive</option>
+          <option value="time loops every midnight">Time loops every midnight</option>
+          <option value="the mirror shows the future">The mirror shows the future</option>
+          <option value="nobody remembers the morning">Nobody remembers the morning</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="storyName">Your name (hero)</label>
+        <input type="text" id="storyName" placeholder="e.g. Fahmi" maxlength="30">
+      </div>
+      <div class="control-group btn-row">
+        <button id="storyBtn" class="btn btn-primary">🕯️ Spin a Tale</button>
+      </div>
+    </div>
+
+    <article id="storyResult" class="story-result card" aria-live="polite">
+      <p class="placeholder">Once upon a midnight dreary… your story awaits. 🕯️</p>
+    </article>
+    <div class="costume-actions" id="storyActions" hidden>
+      <button id="saveStoryBtn" class="btn btn-primary">💜 Save Story</button>
+      <button id="copyStoryBtn" class="btn btn-secondary">📋 Copy Story</button>
+      <button id="readAloudBtn" class="btn btn-ghost">🔊 Read Aloud</button>
+    </div>
+  </section>
+
+  <!-- MONSTER GALLERY -->
+  <section id="gallery" class="section wrap">
+    <h2>👹 Monster Gallery</h2>
+    <p class="section-sub">Meet the residents of the Studio. Search, filter by type, tap a monster for its full dossier — and adopt your favorites.</p>
+    <div class="controls card gallery-controls">
+      <input type="search" id="gallerySearch" placeholder="🔍 Search monsters… (try 'vampire')" aria-label="Search monsters">
+      <select id="galleryFilter" aria-label="Filter by type">
+        <option value="all">All types</option>
+        <option value="undead">Undead</option>
+        <option value="beast">Beast</option>
+        <option value="spirit">Spirit</option>
+        <option value="cosmic">Cosmic</option>
+        <option value="construct">Construct</option>
+      </select>
+      <select id="gallerySort" aria-label="Sort monsters">
+        <option value="name">Sort: Name A–Z</option>
+        <option value="scare-desc">Sort: Scariest first</option>
+        <option value="scare-asc">Sort: Friendliest first</option>
+      </select>
+    </div>
+    <div id="galleryGrid" class="gallery-grid"></div>
+    <p id="galleryEmpty" class="placeholder" hidden>No monster matches that search. Try another spell. 🔮</p>
+  </section>
+
+  <!-- COSTUME CONTEST -->
+  <section id="contest" class="section wrap">
+    <h2>🏆 Costume Contest</h2>
+    <p class="section-sub">The grand Costume Contest! Enter your generated costume, then vote for the best-dressed monsters. Votes are stored locally — your ballot, your rules.</p>
+    <div class="contest-layout">
+      <div class="card contest-enter">
+        <h3>Enter the contest</h3>
+        <p>Generate a costume above, then enter it here — or type your own entry.</p>
+        <label for="contestName">Your contest name</label>
+        <input type="text" id="contestName" placeholder="e.g. Fahmi as The Pumpkin King" maxlength="60">
+        <label for="contestCostume">Costume description</label>
+        <textarea id="contestCostume" rows="3" placeholder="Describe your costume…" maxlength="280"></textarea>
+        <button id="contestSubmitBtn" class="btn btn-accent">🎃 Submit My Entry</button>
+        <p id="contestMsg" class="form-msg" aria-live="polite"></p>
+      </div>
+      <div class="card contest-board">
+        <h3>Leaderboard <span class="muted" id="contestCount"></span></h3>
+        <ol id="leaderboard" class="leaderboard"></ol>
+        <button id="resetVotesBtn" class="btn btn-ghost btn-small">Reset my votes</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAVORITES -->
+  <section id="favorites" class="section wrap">
+    <h2>💜 My Favorites</h2>
+    <p class="section-sub">Everything you saved lives here, in your browser's local storage. Export it, or clear it when the haunting ends.</p>
+    <div class="costume-actions">
+      <button id="exportFavBtn" class="btn btn-secondary">⬇️ Export Favorites (.txt)</button>
+      <button id="clearFavBtn" class="btn btn-ghost">🗑️ Clear All Favorites</button>
+    </div>
+    <div id="favList" class="fav-list"></div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>🎃 <strong>Monster Mash Studio</strong> — built by <strong>Fahmi Harun</strong> (@fahmihackthon) for <strong>Kiroween 2026</strong> on Devpost. Frankenstein + Costume Contest categories. Built with <strong>Kiro</strong> — see <code>/.kiro/</code> for specs, steering &amp; hooks.</p>
+      <p class="muted">Static site · no tracking · no accounts · favorites live only in your browser · $0 budget, 100% treats.</p>
+    </div>
+  </footer>
+</main>
+
+<!-- Monster detail modal -->
+<div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <button id="modalClose" class="modal-close" aria-label="Close">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div id="toast" class="toast" aria-live="polite" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
