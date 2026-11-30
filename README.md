@@ -9,8 +9,7 @@
 ![Built with Kiro](https://img.shields.io/badge/built%20with-Kiro-7c3aed)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
-**Live demo:** _(deploy URL — see [Deploy](#deploy) below; the app is a
-static site, one command to publish)_
+**Live demo:** https://fahmihackthon-dev.github.io/kiroween-monster-mash-studio/
 **Author:** Fahmi Harun — [@fahmihackthon](https://github.com/fahmihackthon-dev)
 
 ---
